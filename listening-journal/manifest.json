@@ -5,7 +5,7 @@
   "description": "A daily listening journal for people who share their activity with modules, with pinned tracks and a searchable catalog from a JSON file.",
   "author": "Zoey Hart",
   "license": "MIT",
-  "documentation": "https://github.com/Open-Sonara/Sonara/tree/main/examples/sonara-example-module",
+  "documentation": "https://github.com/Open-Sonara/sonara-modules/tree/main/listening-journal",
   "sonara_api_version": "1",
   "minimum_sonara_version": "1.0.0",
   "runtime": "container",

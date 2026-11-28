@@ -1,0 +1,33 @@
+name: CI
+
+# Runs manually from the Actions tab, like Sonara's CI while automatic triggers are paused.
+# To run on every change, add:
+#   push:
+#     branches: [main]
+#   pull_request:
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  listening-journal:
+    name: Listening Journal
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: listening-journal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "sonara-sdk @ git+https://github.com/Open-Sonara/Sonara-SDK#subdirectory=python" pytest ruff
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Tests
+        run: python -m pytest
+      - name: Image
+        run: docker build -t sonara-listening-journal .

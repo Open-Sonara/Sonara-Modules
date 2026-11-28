@@ -5,7 +5,7 @@ description = "Listening Journal: an example Sonara module."
 license = { text = "MIT" }
 authors = [{ name = "Zoey Hart" }]
 requires-python = ">=3.11"
-dependencies = ["sonara-sdk>=1.0"]
+dependencies = ["sonara-sdk @ git+https://github.com/Open-Sonara/Sonara-SDK#subdirectory=python"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]

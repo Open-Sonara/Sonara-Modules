@@ -1,6 +1,6 @@
 # Listening Journal: an example Sonara module
 
-A complete module built with the [Python SDK](../../sdk/python). Copy it as a starting point for your own.
+A complete module built with the [Python SDK](https://github.com/Open-Sonara/Sonara-SDK/tree/main/python). Copy it as a starting point for your own.
 
 **What it does:**
 - **Journal page.** A sidebar destination (**Listening journal**) shows your plays for each of the last days, your most played track of each day and the tracks you pinned.
@@ -20,7 +20,7 @@ module/hooks.py           the journal: playback.completed and track.discovered, 
 module/provider.py        the catalog behind search_tracks and get_track
 module/settings.py        environment and the settings administrators save in Sonara
 tests/                    end-to-end tests through the SDK's harness
-Dockerfile                a small non-root image
+Dockerfile                a small non-root image (installs the SDK from Open-Sonara/Sonara-SDK)
 ```
 
 ## Permissions it asks for
@@ -34,7 +34,7 @@ Dockerfile                a small non-root image
 ## Run it next to Sonara
 
 ```bash
-docker build -f examples/sonara-example-module/Dockerfile -t sonara-listening-journal .
+docker build -t sonara-listening-journal listening-journal      # from the root of this repository
 ```
 
 Add it to the same Docker network as Sonara, for example in `docker-compose.override.yml`:
@@ -69,8 +69,8 @@ Sonara sends the module its secret and service key when it is enabled. Every req
 ## Develop and test
 
 ```bash
-cd examples/sonara-example-module
-pip install ../../sdk/python pytest
+cd listening-journal
+pip install "sonara-sdk @ git+https://github.com/Open-Sonara/Sonara-SDK#subdirectory=python" pytest
 python -m pytest
 JOURNAL_DATA_DIR=./data python -m module.main     # serves on :8080
 ```
