@@ -21,7 +21,7 @@ Sonara never installs or updates modules by itself.
 Writing your own? Build it in your own repository and submit it to the [community module registry](https://github.com/Open-Sonara/Sonara-Registry). This repository only takes modules the Sonara project maintains.
 
 - Start from [listening-journal](listening-journal), or from scratch with the [Python or TypeScript SDK](https://github.com/Open-Sonara/Sonara-SDK).
-- The protocol (manifest, signed requests, hooks, interface blocks, providers, recognition) is described in [Sonara's docs/MODULES.md](https://github.com/Open-Sonara/Sonara/blob/main/docs/MODULES.md).
+- The protocol (manifest, signed requests, hooks, interface blocks, providers, recognition) is described in [Sonara's docs/MODULES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/MODULES.md).
 
 **Conventions for official modules:**
 - **Folder:** one folder per module, named after it.
@@ -32,7 +32,7 @@ Writing your own? Build it in your own repository and submit it to the [communit
 
 ## Official and community modules
 
-Sonara shows modules as **Official** only when they come from a signed directory that marks them so. Everything else counts as a community module. Community modules are listed in [Open-Sonara/Sonara-Registry](https://github.com/Open-Sonara/Sonara-Registry). The directory format and signing are described in [docs/MODULES.md](https://github.com/Open-Sonara/Sonara/blob/main/docs/MODULES.md#community-module-directory).
+Sonara shows modules as **Official** only when they come from a signed directory that marks them so. Everything else counts as a community module. Community modules are listed in [Open-Sonara/Sonara-Registry](https://github.com/Open-Sonara/Sonara-Registry). The directory format and signing are described in [docs/MODULES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/MODULES.md#community-module-directory).
 
 ## Licenses
 
