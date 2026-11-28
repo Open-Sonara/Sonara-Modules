@@ -7,6 +7,7 @@ Modules for Sonara add features without changing Sonara itself. Each one runs as
 | Module | What it does | Built with |
 |--------|--------------|------------|
 | [listening-journal](listening-journal) | A daily listening journal: a sidebar page, a dashboard card, track actions, and a music service backed by a JSON file. The complete example to start from. | Python SDK |
+| [shazam-recognition](shazam-recognition) | Identifies library tracks and microphone recordings with Shazam through the unofficial ShazamIO client. Optional; Shazam may change or block it at any time. | Python SDK, ShazamIO |
 
 ## Using a module
 

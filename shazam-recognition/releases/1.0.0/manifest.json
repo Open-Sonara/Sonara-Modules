@@ -1,0 +1,58 @@
+{
+  "id": "io.github.open-sonara.shazam",
+  "name": "Shazam recognition (unofficial)",
+  "version": "1.0.0",
+  "description": "Identifies music with Shazam through ShazamIO, an unofficial client: library tracks Sonara can't identify and what the microphone hears. Shazam may change or block it at any time, and the audio clips are sent to Shazam (Apple).",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/shazam-recognition",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.0.0",
+  "runtime": "container",
+  "capabilities": [
+    "recognition_provider"
+  ],
+  "permissions": [
+    "recognition:audio"
+  ],
+  "network": {
+    "required": true
+  },
+  "entrypoint": "http://shazam:8080",
+  "config_schema": {
+    "library": {
+      "type": "boolean",
+      "title": "Identify library tracks",
+      "description": "Off: only microphone recordings are sent to Shazam.",
+      "default": true
+    },
+    "score": {
+      "type": "number",
+      "title": "Confidence given to Shazam's answers",
+      "description": "Shazam gives no score. Below Sonara's auto-apply score (0.9 by default), every answer waits for review.",
+      "minimum": 0.5,
+      "maximum": 0.95,
+      "default": 0.85
+    },
+    "strict": {
+      "type": "boolean",
+      "title": "Reject uncertain library answers",
+      "description": "Drops answers whose match is skewed in time or pitch, which are more often wrong (microphone recordings are never filtered).",
+      "default": true
+    },
+    "language": {
+      "type": "string",
+      "title": "Language of the answers",
+      "default": "en-US",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "max_length": 5
+    },
+    "country": {
+      "type": "string",
+      "title": "Shazam region",
+      "default": "GB",
+      "pattern": "^[A-Z]{2}$",
+      "max_length": 2
+    }
+  }
+}

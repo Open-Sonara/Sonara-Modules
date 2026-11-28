@@ -28,6 +28,32 @@
           "manifest_signature": "m15IJqDciprfbE+BouFTdCD7r1csgRjUc2dieO9vg7JXPY1qT82OusUrAsyPoAXJ4n/arahhPcMqdxIqctEqDg=="
         }
       ]
+    },
+    {
+      "id": "io.github.open-sonara.shazam",
+      "name": "Shazam recognition (unofficial)",
+      "description": "Identifies music with Shazam through ShazamIO, an unofficial client: library tracks Sonara can't identify and what the microphone hears. Shazam may change or block it at any time, and the audio clips are sent to Shazam (Apple).",
+      "author": "Zoey Hart",
+      "license": "MIT",
+      "official": true,
+      "categories": [
+        "recognition_provider"
+      ],
+      "repository": "https://github.com/Open-Sonara/Sonara-Modules",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/shazam-recognition",
+      "security_review": {
+        "status": "unreviewed"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/shazam-recognition/releases/1.0.0/manifest.json",
+          "manifest_sha256": "cd820713a2a0f49230d36cb70041f3d1f9f104538567f25686e8aa599b473cda",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.0.0",
+          "manifest_signature": "Khg0PavkiYazUpniM6PGZEt+4Q45fxRuhfEbwGqloY1KGCwoQNSyqO5+rZLV3kA8M7A30WKt47Cg5Y/skpuDDQ=="
+        }
+      ]
     }
   ]
 }
