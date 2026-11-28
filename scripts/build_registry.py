@@ -3,18 +3,22 @@
     python scripts/build_registry.py --release listening-journal   # freeze the module's current manifest as a release
     python scripts/build_registry.py                               # rebuild registry.json from every release
     python scripts/build_registry.py --check                       # fail if registry.json is out of date
+    python scripts/build_registry.py --key ~/.sonara-keys/official-modules.pem   # also sign (needs cryptography)
 
 A release is ``<module>/releases/<version>/manifest.json``: the module's ``manifest.json`` with its
 ``frontend/extension.json`` merged in, exactly as Sonara receives it. Releases are never changed after they're
 published (the directory lists their SHA-256 checksums), so ``--release`` refuses to overwrite one.
 
-After rebuilding, sign the index (``sonara-registry sign registry.json --key …``) and commit registry.json together
-with registry.json.sig. Sonara refuses an index whose signature doesn't match when its key is configured.
+With ``--key``, new releases get a ``manifest_signature`` and the index is signed into ``registry.json.sig``
+(Ed25519). Without it, existing release signatures are kept. ``--check`` also verifies registry.json.sig against
+``registry.pub``, the published public key. Sonara refuses an index whose signature doesn't match when
+``SONARA_OFFICIAL_MODULES_PUBLIC_KEY`` is set.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import sys
@@ -24,7 +28,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/Open-Sonara/Sonara-Modules"
 RAW = "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main"
-SEMVER_KEY = lambda v: tuple(int(p) for p in v.split("-")[0].split("+")[0].split("."))  # noqa: E731
+
+
+def version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(p) for p in version.split("-")[0].split("+")[0].split("."))
 
 
 def modules() -> list[Path]:
@@ -49,9 +56,36 @@ def release(folder: Path) -> Path:
     return target
 
 
-def entry(folder: Path) -> dict[str, Any] | None:
+def existing_signatures() -> dict[tuple[str, str], str]:
+    """Release signatures already published, by (manifest_url, sha256), so rebuilding doesn't need the key."""
+    path = ROOT / "registry.json"
+    if not path.exists():
+        return {}
+    out = {}
+    for module in json.loads(path.read_text(encoding="utf-8")).get("modules", []):
+        for item in module.get("releases", []):
+            if item.get("manifest_signature"):
+                out[(item["manifest_url"], item["manifest_sha256"])] = item["manifest_signature"]
+    return out
+
+
+def signer(key_path: Path | None) -> Any:
+    if key_path is None:
+        return None
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    key = serialization.load_pem_private_key(key_path.expanduser().read_bytes(), password=None)
+    if not isinstance(key, Ed25519PrivateKey):
+        raise SystemExit("not an Ed25519 private key")
+    return key
+
+
+def entry(folder: Path, signatures: dict[tuple[str, str], str], key: Any = None) -> dict[str, Any] | None:
     releases = []
-    for path in sorted((folder / "releases").glob("*/manifest.json"), key=lambda p: SEMVER_KEY(p.parent.name), reverse=True):
+    for path in sorted(
+        (folder / "releases").glob("*/manifest.json"), key=lambda p: version_key(p.parent.name), reverse=True
+    ):
         raw = path.read_bytes()
         manifest = json.loads(raw)
         if manifest.get("version") != path.parent.name:
@@ -65,6 +99,11 @@ def entry(folder: Path) -> dict[str, Any] | None:
         }
         if manifest.get("maximum_sonara_version"):
             item["maximum_sonara_version"] = manifest["maximum_sonara_version"]
+        signature = signatures.get((item["manifest_url"], item["manifest_sha256"]))
+        if signature is None and key is not None:
+            signature = base64.b64encode(key.sign(raw)).decode()
+        if signature:
+            item["manifest_signature"] = signature
         notes = path.parent / "NOTES.md"
         if notes.exists():
             item["notes"] = notes.read_text(encoding="utf-8").strip()[:2000]
@@ -87,8 +126,9 @@ def entry(folder: Path) -> dict[str, Any] | None:
     }
 
 
-def build() -> bytes:
-    entries = [e for e in (entry(folder) for folder in modules()) if e is not None]
+def build(key: Any = None) -> bytes:
+    signatures = existing_signatures()
+    entries = [e for e in (entry(folder, signatures, key) for folder in modules()) if e is not None]
     index = {"registry_version": 1, "name": "Official Sonara modules", "modules": entries}
     return (json.dumps(index, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
@@ -96,24 +136,53 @@ def build() -> bytes:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the official module directory.")
     parser.add_argument("--release", metavar="MODULE", help="freeze MODULE's current manifest as a release")
-    parser.add_argument("--check", action="store_true", help="fail if registry.json is out of date")
+    parser.add_argument("--check", action="store_true", help="fail if registry.json is out of date or badly signed")
+    parser.add_argument("--key", type=Path, help="Ed25519 private key (PEM): sign new releases and the index")
     args = parser.parse_args(argv)
     if args.release:
         print(f"wrote {release(ROOT / args.release).relative_to(ROOT)}")
-    built = build()
-    target = ROOT / "registry.json"
+    key = signer(args.key)
+    built = build(key)
+    target, sig = ROOT / "registry.json", ROOT / "registry.json.sig"
     if args.check:
         if not target.exists() or target.read_bytes() != built:
-            print("registry.json is out of date: run python scripts/build_registry.py, then sign it", file=sys.stderr)
+            print("registry.json is out of date: run python scripts/build_registry.py --key …", file=sys.stderr)
             return 1
-        print("registry.json is current")
+        problem = verify_index()
+        if problem:
+            print(problem, file=sys.stderr)
+            return 1
+        print("registry.json is current and signed")
         return 0
     if not target.exists() or target.read_bytes() != built:
         target.write_bytes(built)
-        print("wrote registry.json (sign it before committing)")
-    else:
-        print("registry.json is current")
+        print("wrote registry.json")
+    if key is not None:
+        sig.write_text(base64.b64encode(key.sign(built)).decode() + chr(10), encoding="ascii")
+        print("wrote registry.json.sig")
+    elif not sig.exists() or verify_index():
+        print("registry.json isn't signed yet: run again with --key", file=sys.stderr)
     return 0
+
+
+def verify_index() -> str | None:
+    """None when registry.json.sig matches registry.json and registry.pub (or when there's no key yet)."""
+    pub, sig = ROOT / "registry.pub", ROOT / "registry.json.sig"
+    if not pub.exists():
+        return None
+    if not sig.exists():
+        return "registry.json.sig is missing"
+    try:
+        from cryptography.exceptions import InvalidSignature
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    except ImportError:
+        return "checking the signature needs the cryptography package"
+    key = Ed25519PublicKey.from_public_bytes(base64.b64decode(pub.read_text(encoding="ascii").strip()))
+    try:
+        key.verify(base64.b64decode(sig.read_text(encoding="ascii").strip()), (ROOT / "registry.json").read_bytes())
+    except (InvalidSignature, ValueError):
+        return "registry.json.sig doesn't match registry.json and registry.pub"
+    return None
 
 
 if __name__ == "__main__":

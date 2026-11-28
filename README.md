@@ -36,18 +36,23 @@ This repository publishes Sonara's official module directory, [`registry.json`](
 
 ```bash
 SONARA_OFFICIAL_MODULES_URL=https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/registry.json
-SONARA_OFFICIAL_MODULES_PUBLIC_KEY=<the public key below, once the directory is signed>
+SONARA_OFFICIAL_MODULES_PUBLIC_KEY=On9oem6eztY1RJrXERwLe7Vvu5dPBvmMs+63A0OsP9g=
 ```
 
 Administrators then see these modules under **Administration → Modules**, marked **Official** once the signature checks out. Sonara never installs or updates modules by itself.
 
+**Signing key:** the directory is signed with Ed25519. The public key is `On9oem6eztY1RJrXERwLe7Vvu5dPBvmMs+63A0OsP9g=` (also in [`registry.pub`](registry.pub)). With it set, Sonara refuses `registry.json` unless `registry.json.sig` matches, and checks each release manifest's signature.
+
 **Publishing a release:**
 1. Bump `version` in the module's `manifest.json`.
-2. Run `python scripts/build_registry.py --release <module>`. It freezes the manifest, with `frontend/extension.json` merged in, as `<module>/releases/<version>/manifest.json`, and rebuilds `registry.json`.
-3. Sign it: `sonara-registry sign registry.json --key <offline key>`.
-4. Commit the release, `registry.json` and `registry.json.sig` together.
+2. Run `python scripts/build_registry.py --release <module> --key <private key>`. It:
+   - freezes the manifest, with `frontend/extension.json` merged in, as `<module>/releases/<version>/manifest.json`;
+   - signs the release;
+   - rebuilds `registry.json` and signs it into `registry.json.sig`.
+   It needs `pip install cryptography`.
+3. Commit the release, `registry.json` and `registry.json.sig` together.
 
-Releases are never edited afterwards, because the directory publishes their checksums. CI checks that `registry.json` matches the releases (`--check`).
+Releases are never edited afterwards, because the directory publishes their checksums. CI checks that `registry.json` matches the releases and that its signature matches `registry.pub` (`--check`).
 
 ## Official and community modules
 

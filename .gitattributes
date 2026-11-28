@@ -2,3 +2,4 @@
 */releases/** -text
 registry.json -text
 registry.json.sig -text
+registry.pub -text

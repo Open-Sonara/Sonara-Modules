@@ -20,8 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: registry.json matches the releases
-        run: python scripts/build_registry.py --check
+      - name: registry.json matches the releases and is signed
+        run: pip install cryptography && python scripts/build_registry.py --check
 
   listening-journal:
     name: Listening Journal

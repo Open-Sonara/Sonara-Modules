@@ -24,7 +24,8 @@
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/listening-journal/releases/1.0.0/manifest.json",
           "manifest_sha256": "5c3adaf69844f9e805740cd1659f7aa444c03d65ada4f420d435e7268f93853d",
           "sonara_api_version": "1",
-          "minimum_sonara_version": "1.0.0"
+          "minimum_sonara_version": "1.0.0",
+          "manifest_signature": "m15IJqDciprfbE+BouFTdCD7r1csgRjUc2dieO9vg7JXPY1qT82OusUrAsyPoAXJ4n/arahhPcMqdxIqctEqDg=="
         }
       ]
     }
