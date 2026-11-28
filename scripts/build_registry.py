@@ -7,7 +7,9 @@
     python scripts/build_registry.py --key … --export ../Sonara-Registry/official   # signed entries for the registry
 
 A release is ``<module>/releases/<version>/manifest.json``: the module's ``manifest.json`` with its
-``frontend/extension.json`` merged in, exactly as Sonara receives it. Releases are never changed after they're
+``frontend/extension.json`` merged in, exactly as Sonara receives it. A module with an ``assets/`` folder (the files of
+its custom components) gets them copied to ``releases/<version>/assets/`` and listed in the manifest's ``assets``
+with their SHA-256 checksums and that folder's address as ``base_url``. Releases are never changed after they're
 published (the directory lists their SHA-256 checksums), so ``--release`` refuses to overwrite one.
 
 With ``--key``, new releases get a ``manifest_signature`` and the index is signed into ``registry.json.sig``
@@ -57,6 +59,18 @@ def release(folder: Path) -> Path:
     if target.exists():
         raise SystemExit(f"{target.relative_to(ROOT)} exists; bump the version in manifest.json first")
     target.parent.mkdir(parents=True, exist_ok=True)
+    source = folder / "assets"
+    if source.is_dir():
+        files = []
+        for path in sorted(p for p in source.rglob("*") if p.is_file()):
+            relative = path.relative_to(source).as_posix()
+            copy = target.parent / "assets" / relative
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            data = path.read_bytes()
+            copy.write_bytes(data)
+            files.append({"path": relative, "sha256": hashlib.sha256(data).hexdigest()})
+        base = f"{RAW}/{(target.parent / 'assets').relative_to(ROOT).as_posix()}/"
+        manifest["assets"] = {"base_url": base, "files": files}
     target.write_bytes((json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     return target
 

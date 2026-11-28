@@ -1,0 +1,73 @@
+{
+  "id": "io.github.open-sonara.spectrum",
+  "name": "Spectrum",
+  "version": "1.0.0",
+  "description": "A neon, mirrored waveform seek bar and a spectrum visualizer for Now Playing, drawn in your theme's colors. Interface only: no service to run, no network access, nothing leaves your browser.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/spectrum",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.0.0",
+  "runtime": "static",
+  "capabilities": [
+    "ui_extension"
+  ],
+  "permissions": [
+    "ui:custom_code"
+  ],
+  "frontend": {
+    "components": [
+      {
+        "id": "bars",
+        "title": "Neon bars",
+        "description": "A mirrored waveform that glows in the theme's accent as the track plays.",
+        "target": "seek_bar",
+        "entry": "bars.html",
+        "capabilities": [
+          "playback.state",
+          "track.waveform"
+        ]
+      },
+      {
+        "id": "spectrum",
+        "title": "Spectrum",
+        "description": "Frequency bars that move with the music, for Now Playing and the full-screen player.",
+        "target": "visualizer",
+        "entry": "spectrum.html",
+        "capabilities": [
+          "audio.spectrum",
+          "playback.state"
+        ]
+      }
+    ]
+  },
+  "assets": {
+    "base_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/spectrum/releases/1.0.0/assets/",
+    "files": [
+      {
+        "path": "bars.html",
+        "sha256": "98b60b5bc9c7178093ff699d8c9c93ef63dedee4b2cebbc8546154946261dbc4"
+      },
+      {
+        "path": "bars.js",
+        "sha256": "a6e291d726b1a240e6a43c16e1581b7fb1d36c124dde0c6746df54e430d949b0"
+      },
+      {
+        "path": "bridge.js",
+        "sha256": "705c8227fbce015d63466089a8bced4a4a2b6faab093d25235ec8adcda790540"
+      },
+      {
+        "path": "spectrum.html",
+        "sha256": "96e01e167a9058c87c9a1db4a9f0185d29f2be4352eaec2362dc0671bbdaf476"
+      },
+      {
+        "path": "spectrum.js",
+        "sha256": "c7f6c9fb8520408fe84e1062951ad026048312702df33520fa5d2ff584a732a3"
+      },
+      {
+        "path": "style.css",
+        "sha256": "13d9dc3b8e3a6516b2fe27fb281b49bad81d2f95c5b970d34ba071f98f8c127c"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "io.github.open-sonara.spectrum",
+  "name": "Spectrum",
+  "version": "1.0.0",
+  "description": "A neon, mirrored waveform seek bar and a spectrum visualizer for Now Playing, drawn in your theme's colors. Interface only: no service to run, no network access, nothing leaves your browser.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/spectrum",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.0.0",
+  "runtime": "static",
+  "capabilities": ["ui_extension"],
+  "permissions": ["ui:custom_code"],
+  "frontend": {
+    "components": [
+      {
+        "id": "bars",
+        "title": "Neon bars",
+        "description": "A mirrored waveform that glows in the theme's accent as the track plays.",
+        "target": "seek_bar",
+        "entry": "bars.html",
+        "capabilities": ["playback.state", "track.waveform"]
+      },
+      {
+        "id": "spectrum",
+        "title": "Spectrum",
+        "description": "Frequency bars that move with the music, for Now Playing and the full-screen player.",
+        "target": "visualizer",
+        "entry": "spectrum.html",
+        "capabilities": ["audio.spectrum", "playback.state"]
+      }
+    ]
+  }
+}

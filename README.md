@@ -2,17 +2,18 @@
 
 The official modules for [Sonara](https://github.com/Open-Sonara/Sonara), the self-hosted music platform, maintained by the Sonara project. They are listed, signed as official, in the [Sonara registry](https://github.com/Open-Sonara/Sonara-Registry) together with community modules, themes and templates.
 
-Modules for Sonara add features without changing Sonara itself. Each one runs as its own small web service, usually a container next to Sonara, and gets only the permissions an administrator grants it.
+Modules for Sonara add features without changing Sonara itself. Most run as their own small web service, usually a container next to Sonara; static modules only change the interface and need no service at all. Every module gets only the permissions an administrator grants it.
 
 | Module | What it does | Built with |
 |--------|--------------|------------|
 | [listening-journal](listening-journal) | A daily listening journal: a sidebar page, a dashboard card, track actions, and a music service backed by a JSON file. The complete example to start from. | Python SDK |
 | [shazam-recognition](shazam-recognition) | Identifies library tracks and microphone recordings with Shazam through the unofficial ShazamIO client. Optional; Shazam may change or block it at any time. | Python SDK, ShazamIO |
+| [spectrum](spectrum) | A neon waveform seek bar and a spectrum visualizer, drawn in your theme's colors. A static module (no service) and a small example of custom components. | HTML, CSS, JavaScript |
 
 ## Using a module
 
-1. Build or pull its image and run it on the same network as Sonara. Each module's README has a compose snippet.
-2. In Sonara, open **Administration → Modules** and register the module by its manifest address (for example `http://journal:8080/manifest.json`).
+1. Build or pull its image and run it on the same network as Sonara. Each module's README has a compose snippet. Static modules (like Spectrum) have nothing to run.
+2. In Sonara, open **Administration → Modules** and install the module from the Sonara registry, or register it by its manifest address (for example `http://journal:8080/manifest.json`).
 3. Review and grant the permissions it asks for, then enable it.
 
 Sonara never installs or updates modules by itself.
@@ -26,7 +27,7 @@ Writing your own? Build it in your own repository and submit it to the [communit
 
 **Conventions for official modules:**
 - **Folder:** one folder per module, named after it.
-- **Contents:** each folder has its own `manifest.json`, `README.md`, `LICENSE`, `Dockerfile` and tests.
+- **Contents:** each folder has its own `manifest.json`, `README.md`, `LICENSE`, and a `Dockerfile` and tests when it runs a service. Custom component files live in `assets/`; a release copies them to `releases/<version>/assets/` with their checksums.
 - **Checks:** the manifest must pass the SDK's `Manifest.check()`, or `checkManifest()` in TypeScript, and Sonara's `POST /api/v1/modules/validate`.
 - **Permissions:** ask for only the permissions the module uses, and explain each one in its README.
 - **Images:** run as a non-root user, keep state in a `/data` volume, and never need the Docker socket or host paths.
