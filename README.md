@@ -1,6 +1,8 @@
-# Sonara modules
+# Official Sonara modules
 
-Modules for [Sonara](https://github.com/Open-Sonara/Sonara), the self-hosted music platform. A module adds features without changing Sonara itself. It runs as its own small web service, usually a container next to Sonara, and gets only the permissions an administrator grants it.
+The official modules for [Sonara](https://github.com/Open-Sonara/Sonara), the self-hosted music platform, maintained by the Sonara project. Community modules live in their authors' own repositories and are listed in the [community module registry](https://github.com/Open-Sonara/sonara-registry).
+
+Modules for Sonara add features without changing Sonara itself. Each one runs as its own small web service, usually a container next to Sonara, and gets only the permissions an administrator grants it.
 
 | Module | What it does | Built with |
 |--------|--------------|------------|
@@ -16,19 +18,21 @@ Sonara never installs or updates modules by itself.
 
 ## Writing a module
 
+Writing your own? Build it in your own repository and submit it to the [community module registry](https://github.com/Open-Sonara/sonara-registry). This repository only takes modules the Sonara project maintains.
+
 - Start from [listening-journal](listening-journal), or from scratch with the [Python or TypeScript SDK](https://github.com/Open-Sonara/Sonara-SDK).
 - The protocol (manifest, signed requests, hooks, interface blocks, providers, recognition) is described in [Sonara's docs/MODULES.md](https://github.com/Open-Sonara/Sonara/blob/main/docs/MODULES.md).
 
-**Conventions for this repository:**
+**Conventions for official modules:**
 - **Folder:** one folder per module, named after it.
 - **Contents:** each folder has its own `manifest.json`, `README.md`, `LICENSE`, `Dockerfile` and tests.
 - **Checks:** the manifest must pass the SDK's `Manifest.check()`, or `checkManifest()` in TypeScript, and Sonara's `POST /api/v1/modules/validate`.
 - **Permissions:** ask for only the permissions the module uses, and explain each one in its README.
 - **Images:** run as a non-root user, keep state in a `/data` volume, and never need the Docker socket or host paths.
 
-## The community module directory
+## Official and community modules
 
-Sonara can read a signed directory of modules (`registry.json`) and offer them to administrators. The format and signing steps are in [docs/MODULES.md](https://github.com/Open-Sonara/Sonara/blob/main/docs/MODULES.md#community-module-directory). Modules here can be listed there once they have published images and https-hosted release manifests.
+Sonara shows modules as **Official** only when they come from a signed directory that marks them so. Everything else counts as a community module. Community modules are listed in [Open-Sonara/sonara-registry](https://github.com/Open-Sonara/sonara-registry). The directory format and signing are described in [docs/MODULES.md](https://github.com/Open-Sonara/Sonara/blob/main/docs/MODULES.md#community-module-directory).
 
 ## Licenses
 
