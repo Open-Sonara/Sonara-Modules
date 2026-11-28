@@ -4,6 +4,7 @@
     python scripts/build_registry.py                               # rebuild registry.json from every release
     python scripts/build_registry.py --check                       # fail if registry.json is out of date
     python scripts/build_registry.py --key ~/.sonara-keys/official-modules.pem   # also sign (needs cryptography)
+    python scripts/build_registry.py --key … --export ../Sonara-Registry/official   # signed entries for the registry
 
 A release is ``<module>/releases/<version>/manifest.json``: the module's ``manifest.json`` with its
 ``frontend/extension.json`` merged in, exactly as Sonara receives it. Releases are never changed after they're
@@ -13,6 +14,10 @@ With ``--key``, new releases get a ``manifest_signature`` and the index is signe
 (Ed25519). Without it, existing release signatures are kept. ``--check`` also verifies registry.json.sig against
 ``registry.pub``, the published public key. Sonara refuses an index whose signature doesn't match when
 ``SONARA_OFFICIAL_MODULES_PUBLIC_KEY`` is set.
+
+``--export DIR`` writes each module's entry for the Sonara registry (registry_version 2) to
+``DIR/modules/<id>.json``, with an ``official_signature`` over the entry's canonical JSON (kept while the entry is
+unchanged, so a key is only needed when something changed). Sonara-Registry builds its index from those files.
 """
 
 from __future__ import annotations
@@ -133,11 +138,45 @@ def build(key: Any = None) -> bytes:
     return (json.dumps(index, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
+def canonical(entry: dict[str, Any]) -> bytes:
+    """What an ``official_signature`` covers (the same as Sonara's)."""
+    body = {k: v for k, v in entry.items() if k not in ("official", "official_signature")}
+    return json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def export(directory: Path, key: Any) -> list[Path]:
+    """Signed registry entries (type module) for Sonara-Registry's official/modules/."""
+    written = []
+    signatures = existing_signatures()
+    target_dir = directory / "modules"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for folder in modules():
+        item = entry(folder, signatures, key)
+        if item is None:
+            continue
+        item.pop("official", None)
+        item = {"type": "module", **item}
+        target = target_dir / f"{item['id']}.json"
+        old = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+        if old and canonical(old) == canonical(item) and old.get("official_signature"):
+            item["official_signature"] = old["official_signature"]
+        elif key is not None:
+            item["official_signature"] = base64.b64encode(key.sign(canonical(item))).decode()
+        else:
+            raise SystemExit(f"{item['id']} changed: run again with --key to sign its registry entry")
+        data = (json.dumps(item, indent=2, ensure_ascii=False) + chr(10)).encode("utf-8")
+        if not target.exists() or target.read_bytes() != data:
+            target.write_bytes(data)
+            written.append(target)
+    return written
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the official module directory.")
     parser.add_argument("--release", metavar="MODULE", help="freeze MODULE's current manifest as a release")
     parser.add_argument("--check", action="store_true", help="fail if registry.json is out of date or badly signed")
     parser.add_argument("--key", type=Path, help="Ed25519 private key (PEM): sign new releases and the index")
+    parser.add_argument("--export", type=Path, metavar="DIR", help="write signed Sonara registry entries to DIR/modules")
     args = parser.parse_args(argv)
     if args.release:
         print(f"wrote {release(ROOT / args.release).relative_to(ROOT)}")
@@ -160,6 +199,9 @@ def main(argv: list[str] | None = None) -> int:
     if key is not None:
         sig.write_text(base64.b64encode(key.sign(built)).decode() + chr(10), encoding="ascii")
         print("wrote registry.json.sig")
+    if args.export:
+        for path in export(args.export, key):
+            print(f"wrote {path}")
     elif not sig.exists() or verify_index():
         print("registry.json isn't signed yet: run again with --key", file=sys.stderr)
     return 0

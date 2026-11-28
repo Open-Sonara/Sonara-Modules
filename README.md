@@ -1,6 +1,6 @@
 # Official Sonara modules
 
-The official modules for [Sonara](https://github.com/Open-Sonara/Sonara), the self-hosted music platform, maintained by the Sonara project. Community modules live in their authors' own repositories and are listed in the [community module registry](https://github.com/Open-Sonara/Sonara-Registry).
+The official modules for [Sonara](https://github.com/Open-Sonara/Sonara), the self-hosted music platform, maintained by the Sonara project. They are listed, signed as official, in the [Sonara registry](https://github.com/Open-Sonara/Sonara-Registry) together with community modules, themes and templates.
 
 Modules for Sonara add features without changing Sonara itself. Each one runs as its own small web service, usually a container next to Sonara, and gets only the permissions an administrator grants it.
 
@@ -31,33 +31,26 @@ Writing your own? Build it in your own repository and submit it to the [communit
 - **Permissions:** ask for only the permissions the module uses, and explain each one in its README.
 - **Images:** run as a non-root user, keep state in a `/data` volume, and never need the Docker socket or host paths.
 
-## The official module directory
+## Publishing in the Sonara registry
 
-This repository publishes Sonara's official module directory, [`registry.json`](registry.json). Point Sonara at it:
-
-```bash
-SONARA_OFFICIAL_MODULES_URL=https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/registry.json
-SONARA_OFFICIAL_MODULES_PUBLIC_KEY=On9oem6eztY1RJrXERwLe7Vvu5dPBvmMs+63A0OsP9g=
-```
-
-Administrators then see these modules under **Administration → Modules**, marked **Official** once the signature checks out. Sonara never installs or updates modules by itself.
-
-**Signing key:** the directory is signed with Ed25519. The public key is `On9oem6eztY1RJrXERwLe7Vvu5dPBvmMs+63A0OsP9g=` (also in [`registry.pub`](registry.pub)). With it set, Sonara refuses `registry.json` unless `registry.json.sig` matches, and checks each release manifest's signature.
+Official modules are listed in the [Sonara registry](https://github.com/Open-Sonara/Sonara-Registry), where each entry carries an `official_signature` made with the official Ed25519 key (public key `On9oem6eztY1RJrXERwLe7Vvu5dPBvmMs+63A0OsP9g=`, also in [`registry.pub`](registry.pub)), and each release manifest is signed with it too.
 
 **Publishing a release:**
 1. Bump `version` in the module's `manifest.json`.
-2. Run `python scripts/build_registry.py --release <module> --key <private key>`. It:
+2. `python scripts/build_registry.py --release <module> --key <private key> --export ../Sonara-Registry/official`. It:
    - freezes the manifest, with `frontend/extension.json` merged in, as `<module>/releases/<version>/manifest.json`;
    - signs the release;
-   - rebuilds `registry.json` and signs it into `registry.json.sig`.
+   - writes the module's signed registry entry to `Sonara-Registry/official/modules/<id>.json`.
    It needs `pip install cryptography`.
-3. Commit the release, `registry.json` and `registry.json.sig` together.
+3. Commit the release here, then rebuild and sign the index in Sonara-Registry (`python scripts/build_registry.py --key <private key>`) and commit that.
 
-Releases are never edited afterwards, because the directory publishes their checksums. CI checks that `registry.json` matches the releases and that its signature matches `registry.pub` (`--check`).
+Releases are never edited afterwards, because the registry publishes their checksums.
+
+**The older official directory:** this repository still publishes [`registry.json`](registry.json) (registry_version 1, signed into `registry.json.sig`) for servers configured with `SONARA_OFFICIAL_MODULES_URL`. The same command keeps it current; `--check` verifies it.
 
 ## Official and community modules
 
-Sonara shows modules as **Official** only when they come from a signed directory that marks them so. Everything else counts as a community module. Community modules are listed in [Open-Sonara/Sonara-Registry](https://github.com/Open-Sonara/Sonara-Registry). The directory format and signing are described in [docs/MODULES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/MODULES.md#community-module-directory).
+Sonara shows modules as **Official** only when their registry entry carries a valid official signature (or, in the older setup, when they come from the signed official directory). Everything else counts as a community module. The directory format and signing are described in [docs/MODULES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/MODULES.md#community-module-directory).
 
 ## Licenses
 
