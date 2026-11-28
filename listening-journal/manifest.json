@@ -1,5 +1,5 @@
 {
-  "id": "community.example.journal",
+  "id": "io.github.open-sonara.journal",
   "name": "Listening Journal",
   "version": "1.0.0",
   "description": "A daily listening journal for people who share their activity with modules, with pinned tracks and a searchable catalog from a JSON file.",

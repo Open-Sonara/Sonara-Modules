@@ -95,4 +95,4 @@ def test_catalog_provider_and_health(harness: SonaraHarness, tmp_path: Path) -> 
 
 def test_requests_must_be_signed(harness: SonaraHarness) -> None:
     assert harness.call("POST", "/hooks", {"type": "playback.completed"}, signed=False)[0] == 401
-    assert harness.module.handle("GET", "/manifest.json", {}, b"")[1]["id"] == "community.example.journal"
+    assert harness.module.handle("GET", "/manifest.json", {}, b"")[1]["id"] == "io.github.open-sonara.journal"

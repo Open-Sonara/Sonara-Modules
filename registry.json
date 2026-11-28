@@ -1,0 +1,32 @@
+{
+  "registry_version": 1,
+  "name": "Official Sonara modules",
+  "modules": [
+    {
+      "id": "io.github.open-sonara.journal",
+      "name": "Listening Journal",
+      "description": "A daily listening journal for people who share their activity with modules, with pinned tracks and a searchable catalog from a JSON file.",
+      "author": "Zoey Hart",
+      "license": "MIT",
+      "official": true,
+      "categories": [
+        "ui_extension",
+        "external_service"
+      ],
+      "repository": "https://github.com/Open-Sonara/Sonara-Modules",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/listening-journal",
+      "security_review": {
+        "status": "unreviewed"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/listening-journal/releases/1.0.0/manifest.json",
+          "manifest_sha256": "5c3adaf69844f9e805740cd1659f7aa444c03d65ada4f420d435e7268f93853d",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.0.0"
+        }
+      ]
+    }
+  ]
+}

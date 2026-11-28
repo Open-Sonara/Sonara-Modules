@@ -1,0 +1,4 @@
+# Release manifests and the directory index are served byte for byte (their SHA-256 checksums are published).
+*/releases/** -text
+registry.json -text
+registry.json.sig -text

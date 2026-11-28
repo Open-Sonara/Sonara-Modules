@@ -30,6 +30,25 @@ Writing your own? Build it in your own repository and submit it to the [communit
 - **Permissions:** ask for only the permissions the module uses, and explain each one in its README.
 - **Images:** run as a non-root user, keep state in a `/data` volume, and never need the Docker socket or host paths.
 
+## The official module directory
+
+This repository publishes Sonara's official module directory, [`registry.json`](registry.json). Point Sonara at it:
+
+```bash
+SONARA_OFFICIAL_MODULES_URL=https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/registry.json
+SONARA_OFFICIAL_MODULES_PUBLIC_KEY=<the public key below, once the directory is signed>
+```
+
+Administrators then see these modules under **Administration → Modules**, marked **Official** once the signature checks out. Sonara never installs or updates modules by itself.
+
+**Publishing a release:**
+1. Bump `version` in the module's `manifest.json`.
+2. Run `python scripts/build_registry.py --release <module>`. It freezes the manifest, with `frontend/extension.json` merged in, as `<module>/releases/<version>/manifest.json`, and rebuilds `registry.json`.
+3. Sign it: `sonara-registry sign registry.json --key <offline key>`.
+4. Commit the release, `registry.json` and `registry.json.sig` together.
+
+Releases are never edited afterwards, because the directory publishes their checksums. CI checks that `registry.json` matches the releases (`--check`).
+
 ## Official and community modules
 
 Sonara shows modules as **Official** only when they come from a signed directory that marks them so. Everything else counts as a community module. Community modules are listed in [Open-Sonara/Sonara-Registry](https://github.com/Open-Sonara/Sonara-Registry). The directory format and signing are described in [docs/MODULES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/MODULES.md#community-module-directory).
