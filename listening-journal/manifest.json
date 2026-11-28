@@ -1,0 +1,38 @@
+{
+  "id": "community.example.journal",
+  "name": "Listening Journal",
+  "version": "1.0.0",
+  "description": "A daily listening journal for people who share their activity with modules, with pinned tracks and a searchable catalog from a JSON file.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "documentation": "https://github.com/Open-Sonara/Sonara/tree/main/examples/sonara-example-module",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.0.0",
+  "runtime": "container",
+  "capabilities": ["ui_extension", "external_service"],
+  "permissions": ["library:read", "playback:read", "events:subscribe"],
+  "events": ["playback.completed", "track.discovered"],
+  "network": { "required": false },
+  "entrypoint": "http://journal:8080",
+  "hooks": { "timeout_ms": 3000, "retries": 3 },
+  "config_schema": {
+    "journal_days": {
+      "type": "integer",
+      "title": "Days shown in the journal",
+      "minimum": 1,
+      "maximum": 90,
+      "default": 14
+    },
+    "catalog_file": {
+      "type": "string",
+      "title": "Catalog file",
+      "description": "A JSON list of tracks inside the module's /data volume, offered as a music service.",
+      "default": "catalog.json",
+      "max_length": 200
+    }
+  },
+  "provider": {
+    "name": "Journal catalog",
+    "capabilities": ["track_search", "catalog_metadata"]
+  }
+}

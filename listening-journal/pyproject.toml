@@ -1,0 +1,26 @@
+[project]
+name = "sonara-listening-journal"
+version = "1.0.0"
+description = "Listening Journal: an example Sonara module."
+license = { text = "MIT" }
+authors = [{ name = "Zoey Hart" }]
+requires-python = ">=3.11"
+dependencies = ["sonara-sdk>=1.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S"]
+ignore = ["E501", "S101", "S104", "RUF001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["module"]

@@ -1,0 +1,33 @@
+{
+  "sidebar": [
+    {
+      "id": "journal",
+      "title": "Listening journal",
+      "description": "Your plays per day and the tracks you pinned.",
+      "icon": "book-open",
+      "source": "/pages/journal"
+    }
+  ],
+  "dashboard_cards": [
+    {
+      "id": "today",
+      "title": "Today's listening",
+      "source": "/cards/today",
+      "refresh_s": 300
+    }
+  ],
+  "context_actions": [
+    {
+      "id": "pin",
+      "title": "Pin to journal",
+      "targets": ["track"],
+      "action": "pin"
+    },
+    {
+      "id": "unpin",
+      "title": "Unpin from journal",
+      "targets": ["track"],
+      "action": "unpin"
+    }
+  ]
+}

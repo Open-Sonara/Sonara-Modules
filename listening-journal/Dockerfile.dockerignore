@@ -1,0 +1,8 @@
+# Used by BuildKit for this Dockerfile (the build context is the repository root): send only what the image needs.
+*
+!sdk/python
+!examples/sonara-example-module/manifest.json
+!examples/sonara-example-module/frontend
+!examples/sonara-example-module/module
+**/__pycache__
+**/.pytest_cache
