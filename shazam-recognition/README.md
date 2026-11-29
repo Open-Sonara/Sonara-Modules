@@ -38,10 +38,12 @@ services:
   shazam:
     image: sonara-shazam-recognition   # docker build -t sonara-shazam-recognition shazam-recognition
     restart: unless-stopped
+    environment:
+      SONARA_MODULE_SECRET: ${SHAZAM_SECRET}   # openssl rand -base64 32, kept in .env
     networks: [sonara]
 ```
 
-Then, in Sonara: **Administration → Modules → Add**, address `http://shazam:8080/manifest.json`, grant `recognition:audio` and enable it. Or install it from the official module directory.
+Then, in Sonara: **Administration → Modules → Add**, address `http://shazam:8080/manifest.json`, enter the same secret in **The module’s secret**, grant `recognition:audio` and enable it. Or install it from the official module directory and set the secret on its Connection tab. Without a shared secret the module refuses activation.
 
 ## Development
 

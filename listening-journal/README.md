@@ -44,6 +44,8 @@ services:
   journal:
     image: sonara-listening-journal
     restart: unless-stopped
+    environment:
+      SONARA_MODULE_SECRET: ${JOURNAL_SECRET}   # openssl rand -base64 32, kept in .env
     volumes:
       - journal-data:/data
 volumes:
@@ -52,11 +54,11 @@ volumes:
 
 Then, as an administrator:
 1. Open **Administration → Modules** and register a module by its manifest address.
-2. Use `http://journal:8080/manifest.json`.
+2. Use `http://journal:8080/manifest.json`, and enter the same secret in **The module’s secret**.
 3. Review and grant the permissions.
 4. Enable it.
 
-Sonara sends the module its secret and service key when it is enabled. Every request after that is signed, and the module refuses requests that aren't.
+Sonara sends the module its service key when it is enabled, signed with the shared secret. Every request after that is signed, and the module refuses requests that aren't. A module started without `SONARA_MODULE_SECRET` refuses activation (anyone reaching it first could otherwise take it over) and says so in its log; you can also copy the secret Sonara shows on the module's Connection tab into the module instead.
 
 **The catalog:** put `catalog.json` (or the file named in the module's settings) in the `journal-data` volume. The file is a list of tracks:
 
