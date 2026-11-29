@@ -115,6 +115,7 @@ def entry(folder: Path, signatures: dict[tuple[str, str], str], key: Any = None)
             "manifest_sha256": hashlib.sha256(raw).hexdigest(),
             "sonara_api_version": str(manifest.get("sonara_api_version", "1")),
             "minimum_sonara_version": manifest.get("minimum_sonara_version", "0.1.0"),
+            "runtime": manifest.get("runtime", "container"),
         }
         if manifest.get("maximum_sonara_version"):
             item["maximum_sonara_version"] = manifest["maximum_sonara_version"]

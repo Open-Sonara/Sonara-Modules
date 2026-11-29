@@ -25,6 +25,7 @@
           "manifest_sha256": "5c3adaf69844f9e805740cd1659f7aa444c03d65ada4f420d435e7268f93853d",
           "sonara_api_version": "1",
           "minimum_sonara_version": "1.0.0",
+          "runtime": "container",
           "manifest_signature": "m15IJqDciprfbE+BouFTdCD7r1csgRjUc2dieO9vg7JXPY1qT82OusUrAsyPoAXJ4n/arahhPcMqdxIqctEqDg=="
         }
       ]
@@ -51,6 +52,7 @@
           "manifest_sha256": "cd820713a2a0f49230d36cb70041f3d1f9f104538567f25686e8aa599b473cda",
           "sonara_api_version": "1",
           "minimum_sonara_version": "1.0.0",
+          "runtime": "container",
           "manifest_signature": "Khg0PavkiYazUpniM6PGZEt+4Q45fxRuhfEbwGqloY1KGCwoQNSyqO5+rZLV3kA8M7A30WKt47Cg5Y/skpuDDQ=="
         }
       ]
@@ -77,6 +79,7 @@
           "manifest_sha256": "12748df33a3f0f72f787d2b1d06409ebf99ab32c065da82b738c5c58cf523560",
           "sonara_api_version": "1",
           "minimum_sonara_version": "1.0.0",
+          "runtime": "static",
           "manifest_signature": "sVj8F4FPQbMqcT+ofDHWgcMEolG+ULQBkSohCFGWkkf5DBslK0rXvhA0Y2iyp/CuMRzAmSmpmovhcxZdEjtVDw=="
         }
       ]
