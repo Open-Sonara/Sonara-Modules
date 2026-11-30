@@ -3,6 +3,33 @@
   "name": "Official Sonara modules",
   "modules": [
     {
+      "id": "io.github.open-sonara.azure-blob-storage",
+      "name": "Azure Blob Storage",
+      "description": "Keeps Sonara's media in an Azure Blob Storage container, with an account key or a SAS token: storage locations for music libraries, backups, archives and replicas.",
+      "author": "Zoey Hart",
+      "license": "MIT",
+      "official": true,
+      "categories": [
+        "storage_integration"
+      ],
+      "repository": "https://github.com/Open-Sonara/Sonara-Modules",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/azure-blob-storage",
+      "security_review": {
+        "status": "unreviewed"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/azure-blob-storage/releases/1.0.0/manifest.json",
+          "manifest_sha256": "36e15a6e12601048aa3e6720b8530e6af96a55e0061cde19fef00009a3d52a27",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.3.0",
+          "runtime": "container",
+          "manifest_signature": "UilZcZUOP/hCOcvn//adfjTi9Fy+syXCTknGQxzaZK2zyi33BMWRyMXpFtoK18Z8fAdBgwPyxy2/dfCm9xnnDQ=="
+        }
+      ]
+    },
+    {
       "id": "io.github.open-sonara.journal",
       "name": "Listening Journal",
       "description": "A daily listening journal for people who share their activity with modules, with pinned tracks and a searchable catalog from a JSON file.",
@@ -27,6 +54,33 @@
           "minimum_sonara_version": "1.0.0",
           "runtime": "container",
           "manifest_signature": "m15IJqDciprfbE+BouFTdCD7r1csgRjUc2dieO9vg7JXPY1qT82OusUrAsyPoAXJ4n/arahhPcMqdxIqctEqDg=="
+        }
+      ]
+    },
+    {
+      "id": "io.github.open-sonara.sftp-storage",
+      "name": "SFTP storage",
+      "description": "Keeps Sonara's media on any server you can reach over SFTP (SSH): storage locations for music libraries, backups, archives and replicas. The server's host key is always checked.",
+      "author": "Zoey Hart",
+      "license": "MIT",
+      "official": true,
+      "categories": [
+        "storage_integration"
+      ],
+      "repository": "https://github.com/Open-Sonara/Sonara-Modules",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/sftp-storage",
+      "security_review": {
+        "status": "unreviewed"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/sftp-storage/releases/1.0.0/manifest.json",
+          "manifest_sha256": "d57ebc5c7fa636886d77a55040b15a72d778c7f2d6b67ac3b840e73cfa6c70cd",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.3.0",
+          "runtime": "container",
+          "manifest_signature": "OFvZn5EEW3aIiT/DOuhdmYrX723EDsn1QPmQclNUsBUY50SRfoi2pscRwKV9PVF0pQ2HwEaTjGqQRoLKIgO3Dw=="
         }
       ]
     },
@@ -81,6 +135,33 @@
           "minimum_sonara_version": "1.0.0",
           "runtime": "static",
           "manifest_signature": "sVj8F4FPQbMqcT+ofDHWgcMEolG+ULQBkSohCFGWkkf5DBslK0rXvhA0Y2iyp/CuMRzAmSmpmovhcxZdEjtVDw=="
+        }
+      ]
+    },
+    {
+      "id": "io.github.open-sonara.webdav-storage",
+      "name": "WebDAV storage",
+      "description": "Keeps Sonara's media on a WebDAV server such as Nextcloud, ownCloud, a NAS or Apache: storage locations for music libraries, backups, archives and replicas.",
+      "author": "Zoey Hart",
+      "license": "MIT",
+      "official": true,
+      "categories": [
+        "storage_integration"
+      ],
+      "repository": "https://github.com/Open-Sonara/Sonara-Modules",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/webdav-storage",
+      "security_review": {
+        "status": "unreviewed"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/webdav-storage/releases/1.0.0/manifest.json",
+          "manifest_sha256": "31eae7e6c46d8e1da2d305007448ea99cb2a3e37729b27df91ec29f5b79f1e71",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.3.0",
+          "runtime": "container",
+          "manifest_signature": "9dp2fQnJON+oYpP0VHWZg4vtN4rH4799MUKWdPGtQRPD24P5XaUjqbYeLb95kRsS5JrRhQPcsD19gVZsvBfoDg=="
         }
       ]
     }
