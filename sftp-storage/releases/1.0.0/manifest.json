@@ -1,0 +1,96 @@
+{
+  "id": "io.github.open-sonara.sftp-storage",
+  "name": "SFTP storage",
+  "version": "1.0.0",
+  "description": "Keeps Sonara's media on any server you can reach over SFTP (SSH): storage locations for music libraries, backups, archives and replicas. The server's host key is always checked.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Modules/tree/main/sftp-storage",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.3.0",
+  "runtime": "container",
+  "capabilities": [
+    "storage_integration"
+  ],
+  "permissions": [
+    "storage:adapter"
+  ],
+  "network": {
+    "required": true
+  },
+  "entrypoint": "http://sftp-storage:8080",
+  "storage": {
+    "providers": [
+      {
+        "key": "sftp",
+        "name": "SFTP",
+        "description": "A folder on an SFTP server. Sonara reads and writes files there through this module and streams them through Sonara.",
+        "config_schema": {
+          "host": {
+            "type": "string",
+            "title": "Server",
+            "description": "Host name or IP address of the SFTP server.",
+            "required": true,
+            "max_length": 253
+          },
+          "port": {
+            "type": "integer",
+            "title": "Port",
+            "default": 22,
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "username": {
+            "type": "string",
+            "title": "User name",
+            "required": true,
+            "max_length": 200
+          },
+          "password": {
+            "type": "string",
+            "title": "Password",
+            "description": "Leave empty when you use a private key.",
+            "secret": true,
+            "max_length": 1000
+          },
+          "private_key": {
+            "type": "string",
+            "title": "Private key",
+            "description": "An OpenSSH or PEM private key (Ed25519, ECDSA or RSA), the whole text including its BEGIN and END lines.",
+            "secret": true,
+            "max_length": 10000
+          },
+          "private_key_passphrase": {
+            "type": "string",
+            "title": "Private key passphrase",
+            "description": "Only when the private key has one.",
+            "secret": true,
+            "max_length": 1000
+          },
+          "host_key_fingerprint": {
+            "type": "string",
+            "title": "Host key fingerprint",
+            "description": "The server's SHA256 host key fingerprint, as ssh-keyscan host | ssh-keygen -lf - shows it (SHA256:...). Separate several with spaces. Sonara never connects to a server whose key doesn't match.",
+            "required": true,
+            "max_length": 500
+          },
+          "base_path": {
+            "type": "string",
+            "title": "Folder on the server",
+            "description": "For example /srv/music. Empty: the account's home folder.",
+            "max_length": 1000
+          }
+        },
+        "capabilities": [
+          "list",
+          "head",
+          "read",
+          "range_read",
+          "write",
+          "delete"
+        ],
+        "max_object_mb": 0
+      }
+    ]
+  }
+}

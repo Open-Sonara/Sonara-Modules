@@ -42,3 +42,63 @@ jobs:
         run: python -m pytest
       - name: Image
         run: docker build -t sonara-listening-journal .
+
+  webdav-storage:
+    name: WebDAV storage
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webdav-storage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "sonara-sdk @ git+https://github.com/Open-Sonara/Sonara-SDK#subdirectory=python" "httpx>=0.27,<1" "defusedxml>=0.7,<1" pytest ruff
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Tests
+        run: python -m pytest
+      - name: Image
+        run: docker build -t sonara-webdav-storage .
+
+  sftp-storage:
+    name: SFTP storage
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sftp-storage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "sonara-sdk @ git+https://github.com/Open-Sonara/Sonara-SDK#subdirectory=python" "paramiko>=3.4,<6" pytest ruff
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Tests
+        run: python -m pytest
+      - name: Image
+        run: docker build -t sonara-sftp-storage .
+
+  azure-blob-storage:
+    name: Azure Blob Storage
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: azure-blob-storage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "sonara-sdk @ git+https://github.com/Open-Sonara/Sonara-SDK#subdirectory=python" "httpx>=0.27,<1" "defusedxml>=0.7,<1" pytest ruff
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Tests
+        run: python -m pytest
+      - name: Image
+        run: docker build -t sonara-azure-blob-storage .

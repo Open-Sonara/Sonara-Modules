@@ -9,6 +9,11 @@ Modules for Sonara add features without changing Sonara itself. Most run as thei
 | [listening-journal](listening-journal) | A daily listening journal: a sidebar page, a dashboard card, track actions, and a music service backed by a JSON file. The complete example to start from. | Python SDK |
 | [shazam-recognition](shazam-recognition) | Identifies library tracks and microphone recordings with Shazam through the unofficial ShazamIO client. Optional; Shazam may change or block it at any time. | Python SDK, ShazamIO |
 | [spectrum](spectrum) | A neon waveform seek bar and a spectrum visualizer, drawn in your theme's colors. A static module (no service) and a small example of custom components. | HTML, CSS, JavaScript |
+| [webdav-storage](webdav-storage) | Storage locations on a WebDAV server (Nextcloud, ownCloud, a NAS, Apache): Sonara keeps libraries, backups, archives and replicas there. | Python SDK, httpx |
+| [sftp-storage](sftp-storage) | Storage locations on any SFTP (SSH) server, with the host key always checked. | Python SDK, paramiko |
+| [azure-blob-storage](azure-blob-storage) | Storage locations in an Azure Blob Storage container, with an account key or a SAS token, sovereign clouds included. | Python SDK, httpx |
+
+**Storage locations without a module.** Sonara's own storage covers the local disk, SMB/CIFS and NFS shares mounted into its container, and S3-compatible services: Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, MinIO, Garage and generic endpoints. **Google Cloud Storage** isn't a module either: Sonara supports it through Cloud Storage's S3-interoperable XML API with HMAC keys (the `gcs` flavor). The storage modules above add what S3 can't reach. They need Sonara 1.3 or later (Sonara Storage) and the `storage:adapter` permission; see [STORAGE.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/STORAGE.md).
 
 ## Using a module
 
@@ -55,4 +60,4 @@ Sonara shows modules as **Official** only when their registry entry carries a va
 
 ## Licenses
 
-Each module has its own license in its folder. Listening Journal is MIT.
+Each module has its own license in its folder. All of them are MIT.
